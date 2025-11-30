@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Agriculture IoT</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ✅ Firebase SDKs (Compat version for browser use) -->
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+
+  <!-- ✅ Firebase Auth Check -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const firebaseConfig = {
+        apiKey: "AIzaSyBAKQPyVIdNmN9O5hYTbRGcUbaIIacJqIE",
+        authDomain: "smart-agriculture-iot-97b2b.firebaseapp.com",
+        projectId: "smart-agriculture-iot-97b2b",
+        storageBucket: "smart-agriculture-iot-97b2b.appspot.com",
+        messagingSenderId: "760290492592",
+        appId: "1:760290492592:web:f0ff0b59ce79196b64fb75",
+        measurementId: "G-ZSTXRP68CQ"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+
+      auth.onAuthStateChanged(user => {
+        if (!user) {
+          window.location.href = "login.html"; // Redirect if not logged in
+        }
+      });
+
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          auth.signOut()
+            .then(() => window.location.href = "login.html")
+            .catch(error => alert("Logout failed: " + error.message));
+        });
+      }
+    });
+  </script>
+
+  <!-- ✅ Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- ✅ Your Dashboard Logic -->
+  <script src="script.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#control-panel">Control Panel</a>
+    <a href="#history">History</a>
+    <button id="logoutBtn">Logout</button>
+  </nav>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard">
+      <h2>🌿 Live Sensor Data</h2>
+      <button id="connectBtn">🔗 Connect to ESP32</button>
+      <div class="sensor-box">
+        <p>🌡️ Temperature: <span id="tempValue">--</span> °C</p>
+        <p>💧 Humidity: <span id="humidityValue">--</span> %</p>
+        <p>🌱 Soil Moisture: <span id="soilValue">--</span></p>
+      </div>
+      <canvas id="sensorChart"></canvas>
+    </section>
+
+    <!-- Control Panel -->
+    <section id="control-panel">
+      <h2>🛠️ Motor Control</h2>
+      <button id="motorOnBtn">Start Motor</button>
+      <button id="motorOffBtn">Stop Motor</button>
+      <p>Status: <span id="motorStatus">Idle</span></p>
+    </section>
+
+    <!-- History -->
+    <section id="history">
+      <h2>📊 Sensor History</h2>
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Temp (°C)</th><th>Humidity (%)</th><th>Soil</th></tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
