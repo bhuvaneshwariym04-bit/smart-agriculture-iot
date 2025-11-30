@@ -1,0 +1,139 @@
+/* 🌄 Background image for all pages */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url('bhuvi.jpg'); /* Change path if needed */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1em; /* Medium size */
+}
+
+/* Navigation bar */
+nav {
+  background: rgba(46, 139, 87, 0.9); /* Slight transparency */
+  padding: 10px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* Main content */
+main {
+  padding: 20px;
+}
+
+/* Sections */
+section {
+  margin-bottom: 40px;
+  background: rgba(0, 0, 0, 0.6); /* Dark semi-transparent background */
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* Sensor dashboard */
+.sensor-box p {
+  font-size: 1.1em;
+  margin: 10px 0;
+  color: white;
+  font-weight: bold;
+}
+
+/* Highlighted sensor readings */
+.sensor-box .highlight-sensor {
+  font-size: 1.6em; /* Bigger size */
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7); /* Soft glow */
+  margin: 15px 0;
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  margin-right: 10px;
+  background: #2e8b57;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+button:hover {
+  background: #246b45;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid white;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* Forms for login/signup */
+form {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 300px;
+  background: rgba(0, 0, 0, 0.6); /* Dark semi-transparent */
+  border-radius: 8px;
+  box-shadow: 0 0 10px #000;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+input::placeholder {
+  color: #eee;
+}
+
+/* Paragraphs */
+p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+/* Links inside paragraphs */
+p a {
+  color: white;
+  text-decoration: underline;
+  font-weight: bold;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Account</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase Modular SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAKQPyVIdNmN9O5hYTbRGcUbaIIacJqIE",
+      authDomain: "smart-agriculture-iot-97b2b.firebaseapp.com",
+      projectId: "smart-agriculture-iot-97b2b",
+      storageBucket: "smart-agriculture-iot-97b2b.appspot.com",
+      messagingSenderId: "760290492592",
+      appId: "1:760290492592:web:f0ff0b59ce79196b64fb75",
+      measurementId: "G-ZSTXRP68CQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("signupForm");
+      const status = document.getElementById("signupStatus");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        createUserWithEmailAndPassword(auth, email, password)
+          .then(() => {
+            status.textContent = "✅ Account created successfully!";
+            setTimeout(() => {
+              window.location.href = "login.html";
+            }, 1000);
+          })
+          .catch((error) => {
+            status.textContent = "❌ " + error.message;
+          });
+      });
+    });
+  </script>
+</head>
+<body>
+  <h2>📝 Create Account</h2>
+
+  <form id="signupForm">
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <p id="signupStatus"></p>
+  <p>Already have an account? <a href="login.html">Login here</a></p>
+</body>
+</html>

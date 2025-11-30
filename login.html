@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ✅ Correct Firebase SDKs for browser -->
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // ✅ Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyBAKQPyVIdNmN9O5hYTbRGcUbaIIacJqIE",
+        authDomain: "smart-agriculture-iot-97b2b.firebaseapp.com",
+        projectId: "smart-agriculture-iot-97b2b",
+        storageBucket: "smart-agriculture-iot-97b2b.appspot.com",
+        messagingSenderId: "760290492592",
+        appId: "1:760290492592:web:f0ff0b59ce79196b64fb75",
+        measurementId: "G-ZSTXRP68CQ"
+      };
+
+      // ✅ Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+
+      // ✅ Handle login form submission
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        document.getElementById("loginStatus").textContent = "🔄 Logging in...";
+
+        auth.signInWithEmailAndPassword(email, password)
+          .then(() => {
+            document.getElementById("loginStatus").textContent = "✅ Logged in successfully. Redirecting to index page...";
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 1500);
+          })
+          .catch(error => {
+            console.error("Login error:", error);
+            document.getElementById("loginStatus").textContent = "❌ " + error.message;
+          });
+      });
+    });
+  </script>
+</head>
+<body>
+  <h2>🔐 Login</h2>
+
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="loginStatus"></p>
+  <p>
+    Don't have an account? <a href="signup.html">Create one</a>
+  </p>
+</body>
+</html>
